@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Varanasi - Tourism Website</title>
+  <style>
+    /* 🌟 Basic Reset */
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+    body {background: #f9f9f9; color: #222; transition: all 0.3s;}
+    a {text-decoration: none; color: inherit;}
+    h1, h2, h3 {margin-bottom: 10px;}
+    p {margin-bottom: 15px; line-height: 1.6;}
+    section {padding: 60px 20px;}
+    .container {max-width: 1200px; margin: auto;}
+
+    /* 🌟 Header */
+    header {position: fixed; top: 0; left: 0; width: 100%; background: rgba(0,0,0,0.7); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 15px 50px; z-index: 1000;}
+    header h2 {font-size: 22px; font-weight: bold;}
+    header nav a {margin-left: 20px; color: #fff; font-weight: 500;}
+    header nav a:hover {color: #ffcc00;}
+
+    /* 🌟 Hero Banner */
+    .hero {height: 100vh; background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg/960px-Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg') no-repeat center center/cover; display: flex; justify-content: center; align-items: center; flex-direction: column; color: #fff; text-align: center; padding: 20px;}
+    .hero h1 {font-size: 50px; text-shadow: 2px 2px 10px #000;}
+    .hero p {font-size: 20px; margin: 20px 0;}
+    .btn {background: #ffcc00; color: #000; padding: 12px 25px; border-radius: 25px; font-weight: bold; transition: 0.3s;}
+    .btn:hover {background: #fff; color: #000;}
+
+    /* 🌟 Sections */
+    .grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;}
+    .card {background: #fff; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: 0.3s;}
+    .card:hover {transform: translateY(-5px);}
+    .card img {width: 100%; border-radius: 12px; margin-bottom: 15px;}
+
+    /* 🌟 Gallery */
+    .gallery img {width: 100%; border-radius: 12px; cursor: pointer; transition: 0.3s;}
+    .gallery img:hover {transform: scale(1.05);}
+
+    /* 🌟 Testimonials */
+.testimonial { 
+  background: #fff; 
+  color: #222; 
+  padding: 20px; 
+  border-radius: 12px; 
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+  text-align: center;
+}
+
+/* Testimonial Dark Mode */
+.dark .testimonial { 
+  background: #222; 
+  color: #eee; 
+  box-shadow: 0 4px 10px rgba(255,255,255,0.1);
+}
+    /* 🌟 Contact */
+.contact {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  text-align: center;
+}
+
+.dark .contact {
+  background: linear-gradient(135deg, #111, #222);
+  color: #eee;
+}
+
+/* Heading */
+.contact h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: #222;
+}
+
+.dark .contact h2 {
+  color: #ffcc00; /* Dark mode highlight */
+}
+
+/* Description text */
+.contact p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  color: #444;
+}
+
+.dark .contact p {
+  color: #ccc;
+}
+
+/* Contact Cards (Phone / Email / Location) */
+.contact-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.contact-info .card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  width: 280px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.contact-info .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.dark .contact-info .card {
+  background: #1c1c1c;
+  color: #eee;
+  box-shadow: 0 6px 20px rgba(255,255,255,0.05);
+}
+
+/* WhatsApp Button */
+.contact .whatsapp-btn {
+  display: inline-block;
+  padding: 14px 25px;
+  background: #25d366;
+  color: #fff;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.contact .whatsapp-btn:hover {
+  background: #1ebe57;
+  transform: scale(1.05);
+}
+
+/* Google Map */
+.contact iframe {
+  border: none;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 900px;
+  height: 400px;
+  margin-top: 40px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.dark .contact iframe {
+  box-shadow: 0 6px 20px rgba(255,255,255,0.1);
+}
+    /* 🌟 Footer */
+    footer {background: #222; color: #fff; text-align: center; padding: 20px;}
+
+    /* 🌟 Floating WhatsApp */
+    .whatsapp-btn {position: fixed; bottom: 20px; right: 20px; background: #25d366; color: #fff; padding: 15px; border-radius: 50%; font-size: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);}
+    .whatsapp-btn:hover {background: #1ebd5a;}
+
+    /* 🌟 Dark Mode */
+    .dark {background: #111; color: #eee;}
+    .dark header {background: rgba(0,0,0,0.9);}
+    .dark .card {background: #222; color: #eee;}
+    .dark footer {background: #000;}
+    .dark .btn {background: #fff; color: #000;}
+   .toggle-btn {
+  position: fixed;
+  top: 100px;   /* चाहो तो bottom:20px भी कर सकते हो */
+  right: 20px;
+  cursor: pointer;
+  padding: 10px 18px;
+  border-radius: 25px;
+  background: #ffcc00;
+  color: #000;
+  font-weight: bold;
+  z-index: 2000; /* navbar से ऊपर दिखेगा */
+}
+  </style>
+</head>
+<span class="toggle-btn" onclick="toggleDark()">🌙 Dark</span>
+<body>
+
+  <!-- 🌟 Header -->
+  <header>
+    <h2>Explore Varanasi</h2>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#places">Places</a>
+      <a href="#packages">Packages</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+  
+    </nav>
+  </header>
+
+  <!-- 🌟 Hero Section -->
+  <section class="hero">
+    <h1>Welcome to Varanasi</h1>
+    <p>The Spiritual Capital of India - Discover Ghats, Temples & Culture</p>
+    <a href="#packages" class="btn">Book Your Tour</a>
+  </section>
+  <!-- 🌟 About -->
+  <section id="about" class="container">
+    <h2>About Varanasi</h2>
+    <p>Varanasi, also known as Kashi or Banaras, is one of the world's oldest living cities. Situated on the banks of the holy river Ganga, it is famous for its ghats, temples, spirituality, food, and culture.</p>
+  </section>
+
+  <!-- 🌟 Places -->
+  <section id="places" class="container">
+    <h2>Top Places to Visit</h2>
+    <div class="grid">
+      <div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQN4lw9u7qKhO9qANVBpy6tyIWWvxbDXpM5MnWZh72_uyS4eXmo544_OsE&s=10"><h3>Kashi Vishwanath Temple , Sankat mochan mandir ,many other</h3><p>The most sacred temple of Lord Shiva.</p></div>
+      <div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfb9BNLopkDiCnGFWKKx4sNvb5lPckSJlLgu3WVFBjyX7AKUSpOyvXwyA&s=10"><h3>Assi Ghat, Harishchanda Ghat , Manikarnika Ghat</h3><p>Beautiful ghat for Ganga Aarti and sunrise views.</p></div>
+      <div class="card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRX79UD7flg-PRnveNUFGTnTiZvc-OWNs3AfxRT7Xa5GppLfRsYXBneNC0&s=10g"><h3>Sarnath</h3><p>The place where Buddha gave his first sermon,and here is many places to visit  </p></div>
+    </div>
+  </section>
+
+  <!-- 🌟 Packages -->
+  <section id="packages" class="container">
+    <h2>Tour Packages</h2>
+    <div class="grid">
+    <!-- 1 Day Varanasi Tour -->
+<div class="card">
+  <h3>1 Day Varanasi Tour</h3>
+  <p>Visit Kashi Vishwanath, Ghats, Ganga Aarti.</p>
+  <p>₹1999 / Person</p>
+  <a href="upi://pay?pa=senjeetmaurya1@okicici&pn=senjeet%20kushwaha&am=1999&cu=INR" 
+     class="btn">Pay ₹1999 Now</a>
+</div>
+
+<!-- 2 Days Spiritual Tour -->
+<div class="card">
+  <h3>2 Days Spiritual Tour</h3>
+  <p>Explore Ghats, Temples & Sarnath.</p>
+  <p>₹3999 / Person</p>
+  <a href="upi://pay?pa=senjeetmaurya1@okicici&pn=senjeet%20kushwaha&am=3999&cu=INR" 
+     class="btn">Pay ₹3999 Now</a>
+</div>
+
+<!-- 3 Day Ganga Aarti & Ghat Experience -->
+<div class="card">
+  <h3>3 Day Ganga Aarti & Ghat Experience</h3>
+  <p>Evening boat ride + Ganga Aarti.</p>
+  <p>₹999 / Person</p>
+  <a href="upi://pay?pa=senjeetmaurya1@okicici&pn=senjeet%20kushwaha&am=999&cu=INR" 
+     class="btn">Pay ₹999 Now</a>
+</div>
+
+<style>
+.card {
+  background: #fff;
+  padding: 15px;
+  margin: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.btn {
+  display: inline-block;
+  background: #ffcc00;
+  color: #000;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.btn:hover {
+  background: #ffaa00;
+}
+</style>
+  </section>
+
+  <!-- 🌟 Gallery -->
+  <section id="gallery" class="container">
+    <h2>Gallery</h2>
+    <div class="grid gallery">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVKw5BRjd8DNrNGIi_pnuKCcLJUncotAYelcBZGy-xNXSD9rxmHc0M1fhC&s=10">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEfovzJgUjmnmTzai73u2OWNhqGQYCsi0a5B6ojZwsA9ZYaPmVW8ZK5d8&s=10">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmIrFyRDlneGQaSA0KZUX9jnIw1gwBR5B2lq9ZXwFxk6NV4B8fk-m6UTQ&s=10">
+    </div>
+  </section>
+
+  <!-- 🌟 Testimonials -->
+  <section id="testimonials" class="container">
+    <h2>What Our Visitors Say</h2>
+    <div class="grid">
+      <div class="testimonial"><p>"Amazing experience at Varanasi! Ganga Aarti was magical."</p><h4>- Rahul, Delhi</h4></div>
+      <div class="testimonial"><p>"Best tour guides and packages. Highly recommend!"</p><h4>- Priya, Mumbai</h4></div>
+      <div class="testimonial"><p>"Loved the culture and food of Varanasi. Unforgettable trip."</p><h4>- John, USA</h4></div>
+    </div>
+  </section>
+
+  <!-- 🌟 Contact -->
+  <section id="contact" class="container">
+    <h2>Contact Us</h2>
+    <div section id="contact" class="contact">
+      <p><strong>Phone:</strong> 6387906432</p>
+      <p><strong>Email:</strong> ankurkush2008@gmail.com</p>
+      <p><strong>Location:</strong> BHU, Varanasi</p>
+      <p><strong>instagram:</strong> <a href="https://instagram.com/itsankurkushwaha">@itsankurkushwaha</a></p>
+      <p><strong>whatsapp:</strong> <a href="https://wa.me/+916387906432?">click here</a></p>
+    </div>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14293.48549299915!2d83.0058!3d25.3176!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398e2d93f96988fb%3A0x57f7ee68140a74e5!2sVaranasi%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1670000000000" loading="lazy"></iframe>
+  </section>
+
+  <!-- 🌟 Footer -->
+  <footer>
+    <p>© 2025 Explore Varanasi | Designed with ❤️ by Ankur</p>
+    <p id="time-weather"></p>
+  </footer>
+
+  <!-- 🌟 Floating WhatsApp -->
+  <a href="https://wa.me/6387906432?" class="whatsapp-btn" target="_blank">💬</a>
+
+  <!-- 🌟 Script -->
+  <script>
+    // Dark Mode Toggle
+    function toggleDark() {
+      document.body.classList.toggle("dark");
+    }
+
+    // Live Time & Weather (static weather + real time)
+    function updateTime() {
+      let now = new Date();
+      let time = now.toLocaleTimeString();
+      document.getElementById("time-weather").innerText = "Varanasi Local Time: " + time + " | Weather: 30°C, Clear Sky";
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
+  </script>
+</body>
+</html>
